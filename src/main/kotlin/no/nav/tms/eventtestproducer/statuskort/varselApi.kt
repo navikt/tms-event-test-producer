@@ -1,5 +1,6 @@
 package no.nav.tms.eventtestproducer.statuskort
 
+import io.ktor.http.HttpHeaders
 import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
@@ -24,6 +25,7 @@ fun Route.statuskortApi(statuskortProducer: StatuskortProducer) {
             }
         }
 
+        call.response.header(HttpHeaders.AccessControlExposeHeaders, "statuskortId")
         call.response.header("statuskortId", statuskortId)
 
         call.respondText("Et $type-Statuskort event med id [$statuskortId] er blitt lagt på kafka.")
