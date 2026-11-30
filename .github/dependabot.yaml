@@ -34,17 +34,20 @@ updates:
       min-side-catalog:
         patterns:
           - "no.nav.tms:tms-dependency-admin:*"
-      local-dependencies:
+      local-dependencies-minor:
         patterns:
           - "de.huxhorn.sulky:*"
         update-types:
           - "minor"
           - "patch"
-      gradle-major:
+      local-dependencies-major:
         patterns:
-          - "*"
+          - "de.huxhorn.sulky:*"
         update-types:
           - "major"
+      gradle-wrapper:
+        patterns:
+          - "gradle-wrapper"
     labels:
       - gradle-dependency
       - tms-backend
